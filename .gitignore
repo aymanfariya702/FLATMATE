@@ -36,3 +36,6 @@ Thumbs.db
 # Uploaded local media (if used later)
 BACKEND/uploads/*
 !BACKEND/uploads/.gitkeep
+
+# Local study & viva documentation (excluded from GitHub and website)
+DOCS/

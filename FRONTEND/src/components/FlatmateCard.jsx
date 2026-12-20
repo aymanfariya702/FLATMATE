@@ -192,17 +192,17 @@ function FlatmateCard({
             onClick={() => onConnect(flatmate)}
           >
             {connectionStatus === 'accepted' ? (
-              <>
+              <span className="inline-flex items-center gap-1.5">
                 <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Chat</span>
-              </>
+              </span>
             ) : connectionStatus === 'pending' ? (
               <span>Requested</span>
             ) : (
-              <>
+              <span className="inline-flex items-center gap-1.5">
                 <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Connect</span>
-              </>
+              </span>
             )}
           </Button>
         )}

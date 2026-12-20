@@ -12,7 +12,9 @@ const buildParticipantKey = (idA, idB) => {
 };
 
 const isParticipant = (conversation, userId) =>
-  conversation.participants.some((p) => p.toString() === userId.toString());
+  conversation.participants.some(
+    (p) => (p?._id || p).toString() === userId.toString()
+  );
 
 /**
  * GET /api/chat/conversations

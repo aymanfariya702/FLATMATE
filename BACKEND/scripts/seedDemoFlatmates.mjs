@@ -1,7 +1,6 @@
 /**
- * Development-only seed script for testing flatmate discovery, filtering,
- * and preference-based compatibility matching.
- * Do NOT run in production.
+ * Development-only idempotent seed script for demo flatmate accounts & profiles.
+ * Do NOT run in production. Does not overwrite existing non-demo user accounts.
  *
  * Usage:
  *   npm run seed:flatmates
@@ -12,142 +11,144 @@ import { FlatmateProfile, User } from '../models/index.js';
 
 dotenv.config();
 
-const DEMO_FLATMATES = [
+const DEMO_VIEWER_PASSWORD =
+  process.env.DEMO_VIEWER_PASSWORD || 'DemoViewer#2026!';
+const DEMO_FLATMATE_PASSWORD =
+  process.env.DEMO_FLATMATE_PASSWORD || 'DemoMate#2026!';
+
+const DEMO_ACCOUNTS = [
   {
     user: {
-      fullName: 'Aarav Nair',
-      email: 'demo.aarav@mateflat.dev',
-      age: 26,
+      fullName: 'Rohan Kulkarni',
+      email: 'demo.viewer@flatmate.dev',
+      password: DEMO_VIEWER_PASSWORD,
       role: 'seeker',
+      age: 25,
+      phoneNumber: '9845011220',
+      profilePhoto: '/uploads/demo/avatar-rohan.svg',
+      isAgeConfirmed: true,
     },
     profile: {
-      preferredLocations: ['Indiranagar', 'Koramangala', 'HSR Layout'],
+      workOrStudyStatus: 'working',
+      occupation: 'Product Designer (Demo Viewer)',
+      aboutMe:
+        'Demo viewer account: product designer relocating to Bengaluru, looking for a clean, quiet 2BHK or 3BHK in Indiranagar or Koramangala.',
+      preferredLocations: ['Indiranagar', 'Koramangala'],
+      minBudget: 14000,
+      maxBudget: 22000,
+      foodPreference: 'non_veg',
+      smokingPreference: 'non_smoker',
+      sleepingSchedule: 'early_bird',
+      cleanlinessPreference: 'very_tidy',
+      preferredMoveInDate: new Date('2026-02-01'),
+      isActive: true,
+    },
+  },
+  {
+    user: {
+      fullName: 'Aarav Sharma',
+      email: 'demo.aarav@flatmate.dev',
+      password: DEMO_FLATMATE_PASSWORD,
+      role: 'seeker',
+      age: 25,
+      phoneNumber: '9845022331',
+      profilePhoto: '/uploads/demo/avatar-aarav.jpg',
+      isAgeConfirmed: true,
+    },
+    profile: {
+      workOrStudyStatus: 'working',
+      occupation: 'Software Engineer',
+      aboutMe:
+        'Sample flatmate profile: backend engineer working near Indiranagar 100ft Rd. Early riser, enjoys weekend cycling and keeping common areas spotless.',
+      preferredLocations: ['Indiranagar', 'Koramangala'],
+      minBudget: 15000,
+      maxBudget: 23000,
+      foodPreference: 'non_veg',
+      smokingPreference: 'non_smoker',
+      sleepingSchedule: 'early_bird',
+      cleanlinessPreference: 'very_tidy',
+      preferredMoveInDate: new Date('2026-02-05'),
+      isActive: true,
+    },
+  },
+  {
+    user: {
+      fullName: 'Sneha Nair',
+      email: 'demo.sneha@flatmate.dev',
+      password: DEMO_FLATMATE_PASSWORD,
+      role: 'seeker',
+      age: 24,
+      phoneNumber: '9845033442',
+      profilePhoto: '/uploads/demo/avatar-sneha.jpg',
+      isAgeConfirmed: true,
+    },
+    profile: {
+      workOrStudyStatus: 'working',
+      occupation: 'UX Designer',
+      aboutMe:
+        'Sample flatmate profile: UX designer working hybrid in Koramangala. Vegetarian, tidy, flexible routine, and loves indoor plants.',
+      preferredLocations: ['HSR Layout', 'Koramangala'],
       minBudget: 12000,
       maxBudget: 18000,
       foodPreference: 'veg',
       smokingPreference: 'non_smoker',
-      sleepingSchedule: 'early_bird',
-      workOrStudyStatus: 'working',
-      occupation: 'Software Engineer',
+      sleepingSchedule: 'flexible',
       cleanlinessPreference: 'very_tidy',
-      preferredMoveInDate: new Date('2027-01-01'),
-      aboutMe:
-        'Work hybrid in Indiranagar. I keep common areas spotless, enjoy morning runs at Ulsoor Lake, and usually cook simple vegetarian meals on weekdays.',
+      preferredMoveInDate: new Date('2026-02-15'),
       isActive: true,
     },
   },
   {
     user: {
-      fullName: 'Ananya Rao',
-      email: 'demo.ananya@mateflat.dev',
-      age: 24,
+      fullName: 'Vikramaditya Rao',
+      email: 'demo.vikram@flatmate.dev',
+      password: DEMO_FLATMATE_PASSWORD,
       role: 'seeker',
+      age: 26,
+      phoneNumber: '9845044553',
+      profilePhoto: '/uploads/demo/avatar-vikram.jpg',
+      isAgeConfirmed: true,
     },
     profile: {
-      preferredLocations: ['HSR Layout', 'BTM Layout', 'Koramangala'],
+      workOrStudyStatus: 'working',
+      occupation: 'Data Analyst',
+      aboutMe:
+        'Sample flatmate profile: data analyst working in Whitefield. Night owl who games on weekends and prefers relaxed house rules.',
+      preferredLocations: ['Whitefield', 'Marathahalli'],
       minBudget: 10000,
       maxBudget: 15000,
       foodPreference: 'eggetarian',
-      smokingPreference: 'non_smoker',
-      sleepingSchedule: 'flexible',
-      workOrStudyStatus: 'working',
-      occupation: 'Product Designer',
-      cleanlinessPreference: 'very_tidy',
-      preferredMoveInDate: new Date('2027-01-10'),
-      aboutMe:
-        'Friendly, quiet designer looking for a sunlit 2 or 3 BHK with respectful flatmates. Love filter coffee, weekend sketching, and keeping the kitchen organized.',
-      isActive: true,
-    },
-  },
-  {
-    user: {
-      fullName: 'Rohan Deshmukh',
-      email: 'demo.rohan@mateflat.dev',
-      age: 27,
-      role: 'seeker',
-    },
-    profile: {
-      preferredLocations: ['Whitefield', 'Marathahalli', 'Bellandur'],
-      minBudget: 14000,
-      maxBudget: 22000,
-      foodPreference: 'non_veg',
       smokingPreference: 'occasional',
       sleepingSchedule: 'night_owl',
-      workOrStudyStatus: 'working',
-      occupation: 'Data Analyst',
       cleanlinessPreference: 'moderate',
-      preferredMoveInDate: new Date('2027-01-15'),
-      aboutMe:
-        'Working near ITPL in a US-overlap shift, so I stay up a bit late with headphones on. Easygoing, love cricket and trying new biryani spots on weekends.',
+      preferredMoveInDate: new Date('2026-03-10'),
       isActive: true,
     },
   },
   {
     user: {
-      fullName: 'Meera Krishnan',
-      email: 'demo.meera@mateflat.dev',
-      age: 22,
+      fullName: 'Ananya Deshmukh',
+      email: 'demo.ananya@flatmate.dev',
+      password: DEMO_FLATMATE_PASSWORD,
       role: 'seeker',
+      age: 23,
+      phoneNumber: '9845055664',
+      profilePhoto: '/uploads/demo/avatar-ananya.jpg',
+      isAgeConfirmed: true,
     },
     profile: {
-      preferredLocations: ['Jayanagar', 'JP Nagar', 'BTM Layout'],
-      minBudget: 8000,
-      maxBudget: 12000,
+      workOrStudyStatus: 'studying',
+      occupation: 'M.Des Student',
+      aboutMe:
+        'Sample flatmate profile: postgraduate design student looking for a peaceful shared flat near Indiranagar or BTM Layout.',
+      preferredLocations: ['Indiranagar', 'BTM Layout'],
+      minBudget: 13000,
+      maxBudget: 20000,
       foodPreference: 'vegan',
       smokingPreference: 'non_smoker',
       sleepingSchedule: 'early_bird',
-      workOrStudyStatus: 'studying',
-      occupation: 'M.Sc Data Science Student',
       cleanlinessPreference: 'very_tidy',
-      preferredMoveInDate: new Date('2027-01-05'),
-      aboutMe:
-        'Postgraduate student looking for a calm, study-friendly flat near the metro. Plant-based cook, non-smoker, and happy to split groceries and utility bills transparently.',
-      isActive: true,
-    },
-  },
-  {
-    user: {
-      fullName: 'Kabir Sharma',
-      email: 'demo.kabir@mateflat.dev',
-      age: 28,
-      role: 'seeker',
-    },
-    profile: {
-      preferredLocations: ['Koramangala', 'Indiranagar', 'Bellandur'],
-      minBudget: 18000,
-      maxBudget: 28000,
-      foodPreference: 'no_preference',
-      smokingPreference: 'non_smoker',
-      sleepingSchedule: 'flexible',
-      workOrStudyStatus: 'working',
-      occupation: 'Senior Frontend Developer',
-      cleanlinessPreference: 'moderate',
-      preferredMoveInDate: new Date('2027-02-01'),
-      aboutMe:
-        'Looking for a spacious 2 BHK near 80 Feet Road or Outer Ring Road. Chill vibe, occasional board game nights, and respectful of everyone’s work-from-home calls.',
-      isActive: true,
-    },
-  },
-  {
-    user: {
-      fullName: 'Priya Menon',
-      email: 'demo.priya@mateflat.dev',
-      age: 25,
-      role: 'seeker',
-    },
-    profile: {
-      preferredLocations: ['Malleshwaram', 'Hebbal', 'Yelahanka'],
-      minBudget: 9500,
-      maxBudget: 15000,
-      foodPreference: 'veg',
-      smokingPreference: 'no_preference',
-      sleepingSchedule: 'night_owl',
-      workOrStudyStatus: 'both',
-      occupation: 'UI Developer & MBA Candidate',
-      cleanlinessPreference: 'relaxed',
-      preferredMoveInDate: new Date('2027-01-20'),
-      aboutMe:
-        'Balancing a full-time tech job with evening classes. Looking for a warm, no-drama shared flat in North Bengaluru with good WiFi and balcony space.',
+      preferredMoveInDate: new Date('2026-02-10'),
       isActive: true,
     },
   },
@@ -159,38 +160,29 @@ async function runSeed() {
   }
 
   if (!process.env.MONGO_URI) {
-    throw new Error('MONGO_URI is required in BACKEND/.env to run flatmate seeding.');
+    throw new Error('MONGO_URI is required in BACKEND/.env to run demo seeding.');
   }
 
   await mongoose.connect(process.env.MONGO_URI);
 
-  const demoPassword = process.env.DEMO_SEEKER_PASSWORD || 'DemoSeeker#2026!';
-
-  for (const item of DEMO_FLATMATES) {
-    let user = await User.findOne({ email: item.user.email });
+  for (const entry of DEMO_ACCOUNTS) {
+    let user = await User.findOne({ email: entry.user.email });
     if (!user) {
-      user = await User.create({
-        ...item.user,
-        password: demoPassword,
-        isAgeConfirmed: true,
-        accountStatus: 'active',
-      });
-    } else {
-      user.fullName = item.user.fullName;
-      user.age = item.user.age;
-      user.accountStatus = 'active';
+      user = await User.create(entry.user);
+    } else if (!user.profilePhoto && entry.user.profilePhoto) {
+      user.profilePhoto = entry.user.profilePhoto;
       await user.save();
     }
 
     await FlatmateProfile.findOneAndUpdate(
       { user: user._id },
-      { ...item.profile, user: user._id },
-      { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
+      { ...entry.profile, user: user._id },
+      { upsert: true, new: true, runValidators: true }
     );
   }
 
   console.log(
-    `Seeded ${DEMO_FLATMATES.length} Bengaluru demo flatmate profiles for development testing.`
+    `Seeded ${DEMO_ACCOUNTS.length} Bengaluru demo flatmate accounts & profiles for development testing.`
   );
   await mongoose.disconnect();
 }

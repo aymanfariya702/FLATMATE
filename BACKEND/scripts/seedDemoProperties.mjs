@@ -26,6 +26,7 @@ const DEMO_LISTINGS = [
     bedrooms: 2,
     furnishingStatus: 'semi_furnished',
     amenities: ['WiFi', 'Modular Kitchen', 'Balcony', 'Parking', 'Power Backup'],
+    images: ['/uploads/demo/prop-indiranagar.jpg'],
     availabilityStatus: 'available',
   },
   {
@@ -40,6 +41,7 @@ const DEMO_LISTINGS = [
     bedrooms: 1,
     furnishingStatus: 'furnished',
     amenities: ['WiFi', 'Washing Machine', 'Fridge', 'Power Backup', 'Security / CCTV'],
+    images: ['/uploads/demo/prop-hsr-room.jpg'],
     availabilityStatus: 'available',
   },
   {
@@ -54,6 +56,7 @@ const DEMO_LISTINGS = [
     bedrooms: 0,
     furnishingStatus: 'furnished',
     amenities: ['WiFi', 'Meals Included', 'Housekeeping', 'Lift', 'Security / CCTV'],
+    images: ['/uploads/demo/prop-whitefield-pg.jpg'],
     availabilityStatus: 'available',
   },
   {
@@ -68,6 +71,7 @@ const DEMO_LISTINGS = [
     bedrooms: 3,
     furnishingStatus: 'unfurnished',
     amenities: ['Lift', 'Parking', 'Security / CCTV', 'Balcony'],
+    images: ['/uploads/demo/prop-koramangala-3bhk.jpg'],
     availabilityStatus: 'available',
   },
   {
@@ -82,6 +86,7 @@ const DEMO_LISTINGS = [
     bedrooms: 1,
     furnishingStatus: 'semi_furnished',
     amenities: ['WiFi', 'Washing Machine', 'Fridge'],
+    images: ['/uploads/demo/prop-btm-room.svg'],
     availabilityStatus: 'available',
   },
 ];
