@@ -8,6 +8,7 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "seed:demo": "node scripts/seedDemoProperties.mjs",
+    "seed:flatmates": "node scripts/seedDemoFlatmates.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:matcher": "node --test tests/flatmateMatcher.test.mjs"
   },
